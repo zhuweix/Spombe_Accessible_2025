@@ -11,7 +11,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
 def setup_logging():
@@ -182,35 +181,6 @@ def load_genome_feature(config_dict: dict):
     
     return gene_pd, other_pd, sp10l_pd
 
-def setup_plot_parameters():
-    """
-    Configure matplotlib with package-specific plotting parameters.
-    
-    Sets consistent styling for figures including DPI, fonts, sizes,
-    and line widths suitable for publication-quality plots.
-    """    
-    plot_params = {
-        'figure.dpi': 600,
-        'savefig.transparent': False,
-        'figure.facecolor': 'white',
-        'font.family': 'Arial',
-        'xtick.labelsize': 8,
-        'ytick.labelsize': 8,
-        'legend.fontsize': 7,
-        'legend.title_fontsize': 7,
-        'axes.labelsize': 11,
-        'figure.titlesize': 11,      
-        'axes.linewidth': 0.5,
-        'xtick.major.width': 0.5,  # Width of x-axis tick marks    
-        'ytick.major.width': 0.5,  # Width of y-axis tick marks
-        'lines.linewidth': 0.8,  # Default width for all plotted lines  
-        'legend.edgecolor': 'grey',  # Set legend frame color
-        'legend.markerscale': 2.0,
-        'legend.frameon': False,
-        'axes.titlesize': 11,
-    }
-
-    plt.rcParams.update(plot_params)
 
 
 def calc_kinetic_rate(data_row, time_points) -> tuple[np.float64, np.float64, np.float64]:

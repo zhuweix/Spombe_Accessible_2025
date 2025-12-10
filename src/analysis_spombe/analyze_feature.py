@@ -9,8 +9,6 @@ import typer
 import pandas as pd
 import pyBigWig
 import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
 from .utility import (setup_logging,
         load_config_file, load_genome_feature,
         load_sample_sheet, calc_kinetic_rate,
@@ -352,13 +350,14 @@ def calc_average_phasing_methfrac(sample_pd: pd.DataFrame,
                             gend = end + flank
                             tmp = values[tss - flank: tss + flank].copy()
                             if tss + flank > gend:
-                                tmp[tss + flank - gend:] = np.nan
+                                tmp[-(tss + flank - gend):] = np.nan
                         else:
                             tss = end + flank
                             gend = start + flank
-                            tmp = values[tss - flank: tss + flank][::-1]
+                            tmp = values[tss - flank: tss + flank].copy()
                             if tss - flank < gend:
                                 tmp[0: gend - (tss - flank)] = np.nan
+                            tmp = tmp[::-1]
                         valid = ~np.isnan(tmp)
                         tmp_array[0, valid] += tmp[valid]
                         tmp_array[1, valid] += 1
@@ -654,13 +653,14 @@ def calc_average_phasing_rate(sample_rate_pd: pd.DataFrame,
                         gend = end + flank
                         tmp = values[tss - flank: tss + flank].copy()
                         if tss + flank > gend:
-                            tmp[tss + flank - gend:] = np.nan
+                            tmp[-(tss + flank - gend):] = np.nan
                     else:
                         tss = end + flank
                         gend = start + flank
-                        tmp = values[tss - flank: tss + flank][::-1].copy()
+                        tmp = values[tss - flank: tss + flank].copy()
                         if tss - flank < gend:
                             tmp[0: gend - (tss - flank)] = np.nan
+                        tmp = tmp[::-1]
                     valid = ~np.isnan(tmp)
                     tmp_array[0, valid] += tmp[valid]
                     tmp_array[1, valid] += 1

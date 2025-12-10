@@ -46,7 +46,7 @@ class Read_mCpG:
         Args:
             read: pysam AlignedSegment object
             ref_cpg_dict: Dictionary mapping reference names to CpG position arrays
-            strand_shift: Shift value for reverse strand reads (default: 0)
+            strand_shift: Shift value for CpG sites for reverse strand reads (default: -1)
         
         Returns:
             read_mCpG object or None if read doesn't meet criteria
@@ -125,7 +125,7 @@ class Read_mCpG:
 
     @classmethod
     def process_bam(cls, bam_fn: str, ref_cpg_dict: Dict[str, np.ndarray], 
-                    strand_shift: int = 0) -> Generator[Tuple['Read_mCpG', 
+                    strand_shift: int = -1) -> Generator[Tuple['Read_mCpG', 
                                                         pysam.AlignedSegment], None, None]:
         """
         Process a BAM file and yield read_mCpG objects.
@@ -133,7 +133,7 @@ class Read_mCpG:
         Args:
             bam_fn: Path to BAM file
             ref_cpg_dict: Dictionary mapping reference names to CpG position arrays
-            strand_shift: Shift value for reverse strand reads (default: 0)
+            strand_shift: Shift value for CpG motif in reverse strand reads (default: -1)
         
         Yields:
             read_mCpG objects for reads that meet criteria

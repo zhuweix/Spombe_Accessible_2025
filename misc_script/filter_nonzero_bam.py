@@ -10,11 +10,10 @@ from typing import Annotated, List, Optional, Dict, Generator
 from pathlib import Path
 import typer
 import pysam
-import h5py
 import numpy as np
 from Bio import SeqIO
-from .utility import Read_mCpG
-from .utility import setup_logging
+from utility import Read_mCpG
+from utility import setup_logging
 
 
 app = typer.Typer(
@@ -69,7 +68,7 @@ def cli(
         Filter read with zero CpG methylation.
         We extracted the mCpG sites aligned to the genome. The 5hmCpG is ignored, only
     probability of 5mCpG is used to filter 5mCpG and unmethylated CpG sites. 5mCpG sites
-    are sites with probability > threshold and unmethylated sites are sites < 1 - threshold.
+    are sites with probability > threshold. The reads with non-zero fraction of 5mCpG sites are retained.
     """
     setup_logging()
     ref_cpg_dict = make_ref_cpg_dict(reference)
@@ -107,7 +106,7 @@ def filter_methylated_reads(bam_fn,
     Args:
         bam_fn: Path to BAM file
         ref_cpg_dict: Dictionary mapping reference names to CpG position arrays
-        strand_shift: Shift value for reverse strand reads (default: 0)
+        strand_shift: Shift value for CpG motif in reverse strand reads, debug only
         threshold: Methylation score threshold for fraction calculation (default: 0.9)
     
     """

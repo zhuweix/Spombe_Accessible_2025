@@ -1,0 +1,21 @@
+[data]
+# Sample sheet containing the metadata of the bigwig files
+live_sample_sheet="config/Spombe_Live_Samplesheet.csv"
+nuclei_sample_sheet="config/Spombe_Nuclei_Samplesheet.csv"
+
+[output]
+# prefix for all output files
+prefix = "Spombe" 
+
+# output folder
+output_folder = "outputdata/Spombe"
+
+[resource]
+# Gene annotation (TSS, TTS and NDR) file for Pombase reference
+pombase_gene_table = "resource/Spome_Pombase.GeneFeature.csv"
+
+# Additional genomic feature annotations for Pombase reference
+pombase_other_table = "resource/Spome_Pombase.OtherFeature.csv"
+
+# Annotation of features in SPT999A/SP10L assembly
+sp10L_table = "resource/Spombe_SPT999a_Matlocus_H3K9me.csv"

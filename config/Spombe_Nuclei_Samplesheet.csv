@@ -1,0 +1,11 @@
+Experiment,Enzyme,Sample,Rep,Assembly,Dam,Filename
+Nuclei,Dam,972h_9,Rep1,Pombase,0.0,Nuclei/Dam/972h_9/972h_9.Filter_0U.bw
+Nuclei,Dam,972h_9,Rep1,Pombase,1.5,Nuclei/Dam/972h_9/972h_9.Filter_25U.bw
+Nuclei,Dam,972h_9,Rep1,Pombase,2.9,Nuclei/Dam/972h_9/972h_9.Filter_50U.bw
+Nuclei,Dam,972h_9,Rep1,Pombase,5.6,Nuclei/Dam/972h_9/972h_9.Filter_100U.bw
+Nuclei,Dam,972h_9,Rep1,Pombase,10.0,Nuclei/Dam/972h_9/972h_9.Filter_200U.bw
+Nuclei,Dam,972h_10,Rep2,Pombase,0.0,Nuclei/Dam/972h_10/972h_10.Filter_0U.bw
+Nuclei,Dam,972h_10,Rep2,Pombase,1.5,Nuclei/Dam/972h_10/972h_10.Filter_25U.bw
+Nuclei,Dam,972h_10,Rep2,Pombase,2.9,Nuclei/Dam/972h_10/972h_10.Filter_50U.bw
+Nuclei,Dam,972h_10,Rep2,Pombase,5.6,Nuclei/Dam/972h_10/972h_10.Filter_100U.bw
+Nuclei,Dam,972h_10,Rep2,Pombase,10.0,Nuclei/Dam/972h_10/972h_10.Filter_200U.bw

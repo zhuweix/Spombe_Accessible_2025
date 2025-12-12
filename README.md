@@ -7,7 +7,7 @@ A command-line tool for analyzing genome accessibility in *S. pombe* cells throu
 ## Overview
 
 We used DNA methyltransferase to probe the genome accessibility in *Schizosaccharomyces pombe* (fission yeast). This tool provides a pipeline to analyze the methylated fractions in BigWig files. It calculated methylation rates using pseudo-first order kinetics, normalized by median genome methylation rates (excluding mtDNA). It also calcalated the
-statistics of genomic features in *S.pombe*. Lastly, it performed the sine wave analysis (Xu *et al.*2025) of phasing pattern of methylation rates relative to gene TSS.
+statistics of genomic features in *S.pombe*. Lastly, it performed the sine wave analysis (Xu *et al.* *Science Advances* 2025) of phasing pattern of methylation rates relative to gene TSS.
 
 ## Features
 
@@ -26,7 +26,12 @@ pip install -e .
 
 ## Usage
 
-The tool provides three main commands, all requiring a TOML configuration file:
+The tool provides three main commands, all requiring a TOML configuration file and sample sheets for BigWig files with methylated fractions of live and nuclei samples.
+
+The example TOML configuration file is `config/example_config.toml`
+
+The example sample sheet of live and nuclei samples are `config/Spombe_Live_Samplesheet.csv` and `config/Spombe_Nuclei_Samplesheet.csv`, respectively.
+
 
 ### Full Analysis Pipeline
 
@@ -71,7 +76,10 @@ python misc_script/filter_nonzero_bam.py \
 
 ## Configuration File
 
-The example configuration file is `config/example_config.toml`. The example samplesheet of BigWig files is `config/example_samplesheet.toml`.
+The example TOML configuration file is `config/example_config.toml`
+
+The example sample sheet of live and nuclei samples are `config/Spombe_Live_Samplesheet.csv` and `config/Spombe_Nuclei_Samplesheet.csv`, respectively.
+
 
 ## Requirements
 

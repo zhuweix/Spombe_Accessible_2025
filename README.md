@@ -37,6 +37,8 @@ The example sample sheet of live and nuclei samples are `config/Spombe_Live_Samp
 
 Run the complete analysis workflow:
 
+The genome-wide methylation rates are stored in BigWig files in `<output_folder>/Methylation_Rate_BigWig` and other analysis results are stored in `<output_folder>/source`.
+
 ```bash
 spombeanalysis full config.toml
 ```
@@ -47,13 +49,26 @@ This executes both methylation rate analysis and feature analysis sequentially.
 
 Analyze genome-wide methylation rates:
 
+The genome-wide methylation rates are stored in BigWig files in `<output_folder>/Methylation_Rate_BigWig`.
+
 ```bash
 spombeanalysis methrate config.toml
 ```
 
 ### Feature Analysis
 
-Analyze statistics of genomic features.
+Analyze statistics of genomic features:
+
+ 1. The median genome methylation rate for normalization
+ 2. the median methylation rate for each feature (calculated by median methylate fractions in the time course (exluding time=0)).
+ 3. Raw relative methylation rates in each feature.
+ 4. Average gene methylation rates/methylated fractions relative to TSS
+ 5. Sinewave analysis of quantitative analysis of average phasing.
+ 6. Phasing analysis for genes by expression quintiles.
+
+ 
+
+The analysis results are stored in `<output_folder>/source`.
 
 ```bash
 spombeanalysis feature config.toml

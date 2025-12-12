@@ -47,9 +47,13 @@ This executes both methylation rate analysis and feature analysis sequentially.
 
 ### Methylation Rate Analysis
 
-Analyze genome-wide methylation rates:
+Analyze relative genome-wide methylation rates (normalized to median genome methylation rates).
 
 The genome-wide methylation rates are stored in BigWig files in `<output_folder>/Methylation_Rate_BigWig`.
+
+The median genome methlyation rates are stored in `<output_folder>/source`. 
+
+The methylation rate is calculated by the median methylated fraction of S.pombe chromosomes (I, II and III) of each time point (excluding Time=0) using pseudo first-order kinetics. The methylation rates of individual sites are also calculated using pseudo first-order kinetics (excluding Time=0).
 
 ```bash
 spombeanalysis methrate config.toml
@@ -59,14 +63,13 @@ spombeanalysis methrate config.toml
 
 Analyze statistics of genomic features:
 
- 1. The median genome methylation rate for normalization
- 2. the median methylation rate for each feature (calculated by median methylate fractions in the time course (exluding time=0)).
- 3. Raw relative methylation rates in each feature.
- 4. Average gene methylation rates/methylated fractions relative to TSS
- 5. Sinewave analysis of quantitative analysis of average phasing.
- 6. Phasing analysis for genes by expression quintiles.
+ 1. The median methylation rate for each feature.
+ 2. Raw relative methylation rates in each feature.
+ 3. Average gene methylation rates/methylated fractions relative to TSS
+ 4. Sinewave analysis of quantitative analysis of average phasing.
+ 5. Phasing analysis for genes by expression quintiles.
 
- 
+
 
 The analysis results are stored in `<output_folder>/source`.
 

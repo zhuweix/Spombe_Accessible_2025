@@ -21,6 +21,8 @@ statistics of genomic features in *S.pombe*. Lastly, it performed the sine wave 
 ## Installation
 
 ```bash
+git clone https://github.com/zhuweix/Spombe_Accessible_2025.git
+cd Spombe_Accessible_2025
 pip install -e .
 ```
 

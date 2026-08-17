@@ -1,0 +1,12 @@
+##gff-version 3
+I	ClarkLab	Subtel	1	35712	.	.	.	ID=Subtel:I.1
+I	ClarkLab	PeriCen	3752415	3765461	.	.	.	ID=PeriCen:I.1
+I	ClarkLab	PeriCen	3776806	3790871	.	.	.	ID=PeriCen:I.2
+I	ClarkLab	Subtel	5525420	5579133	.	.	.	ID=Subtel:I.2
+II	ClarkLab	Subtel	1	15920	.	.	.	ID=Subtel:II.1
+II	ClarkLab	PeriCen	1600120	1619217	.	.	.	ID=PeriCen:II.1
+II	ClarkLab	PeriCen	1628860	1643958	.	.	.	ID=PeriCen:II.2
+II	ClarkLab	Mat	2129433	2136872	.	.	.	ID=Mat:II.1
+II	ClarkLab	Subtel	4497048	4539804	.	.	.	ID=Subtel:II.2
+III	ClarkLab	PeriCen	1068372	1092911	.	.	.	ID=PeriCen:III.1
+III	ClarkLab	PeriCen	1106196	1142235	.	.	.	ID=PeriCen:III.2
